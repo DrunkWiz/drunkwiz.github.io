@@ -982,7 +982,7 @@
     } else if (s === 'eat') {
       if (now - G.c0 > EAT_MS) { G.state = G.pop ? 'pop' : 'pet'; G.c0 = now; caption(); if (G.pop) sfx('burst'); }
     } else if (s === 'pop') {
-      if (now - G.c0 > POP_MS) { G.state = 'egg'; G.c0 = now; caption(); announce('It burst. Only bones left. A new egg is waiting.'); }
+      if (now - G.c0 > POP_MS) { G.state = 'egg'; G.c0 = now; caption(); announce('It burst. A new egg is waiting.'); }
     }
   }
   var FOOD = ['.11.1', '11111', '.11.1'];   // a tiny fish, head left, swimming to the pet

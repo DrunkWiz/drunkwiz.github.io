@@ -87,21 +87,21 @@
   // Any fish as a canvas, in a given palette (or its own machine's).
   function sprite(pond, f, pal) { pal = pal || fishPal(pond, f); return f.ascii ? asciiSheet(f.ascii, pal) : sheet(f.id, f.px, pal); }
 
-  /* ---- Fish. Per pond: 5 commons, 1 uncommon, 1 rare, 1 night fish. All made up.
-     The pocket pond is old playgrounds and childhood games; its rare is the dragon playground.
+  /* ---- Fish. Per pond: 5 commons, 1 uncommon, 1 rare, 1 night fish. All made up, none of them real people or places.
+     The pocket pond is playgrounds, toys and childhood games; its rare is the dragon playground.
      size: length range in cm. where: the part of the pond it lives in (near or far cast, or any). */
   var FISH = {
     pocket: [
-      { id: 'pk-kuti', name: 'Tikam Tikam Fry', rarity: 'common', where: 'near', size: [2, 5],
+      { id: 'pk-kuti', name: 'Lucky Dip Fry', rarity: 'common', where: 'near', size: [2, 5],
         desc: 'Ten cents a pull. Mostly you win a sweet.',
         px: ['3.......3.333...', '333.....332223..', '31133..32222223.', '3111133111111313', '3111133111111213', '31123..30000023.', '3233..3.3300033.', '33.....33.333...'] },
-      { id: 'pk-pebble', name: 'Five Stones Pebblefish', rarity: 'common', where: 'near', size: [4, 9],
+      { id: 'pk-pebble', name: 'Jacks Pebblefish', rarity: 'common', where: 'near', size: [4, 9],
         desc: 'Travels in fives. One is always under the sofa.',
         px: ['........3333....', '.......3222233..', '.33...322222223.', '3113.3222111233.', '3111322111112113', '3111311111122113', '3113.3001222203.', '.33..3000200203.', '.3....30000033..', '.......33333....'] },
-      { id: 'pk-chapteh', name: 'Kacang Puteh Feathertail', rarity: 'common', where: 'far', size: [10, 22],
-        desc: 'Sold in a paper cone outside the cinema. Gone before the trailers end.',
+      { id: 'pk-chapteh', name: 'Shuttlecock Feathertail', rarity: 'common', where: 'far', size: [10, 22],
+        desc: 'Kicked back and forth. Never touches the ground, until it does.',
         px: ['3...........3333....', '333.........3.33....', '32233.......332233..', '3112233....32222223.', '31111123..322221233.', '31111111331112212113', '31111111301112212113', '31111113.3300222203.', '3111233..3.30220203.', '32223.....3.333333..', '3233.......3........', '33..................'] },
-      { id: 'pk-ribbon', name: 'Uncle Ringo Ribbonfish', rarity: 'common', where: 'any', size: [20, 45],
+      { id: 'pk-ribbon', name: 'Funfair Ribbonfish', rarity: 'common', where: 'any', size: [20, 45],
         desc: 'The funfair on the field. There one week, gone the next.',
         px: ['.......3..3333.........333....', '3......333.322333333333223....', '3333....323222222222222222333.', '311133332211121112111211213123', '311113331211121112111211211113', '31333...333002000200020020333.', '33.........333333333333333....', '..............................'] },
       { id: 'pk-melon', name: 'Watermelon Puffer', rarity: 'common', where: 'far', size: [12, 25],
@@ -110,89 +110,89 @@
       { id: 'pk-pelican', name: 'Pelican Gulper', rarity: 'uncommon', where: 'far', size: [20, 38],
         desc: 'Swallows the hook, the sinker, then sits there.',
         px: ['3..........3333.........', '33.........3.323333333..', '323........332222222223.', '.323.....33222222222223.', '.3113..3322211111110313.', '..3113322222222222233113', '..3113311111111111121113', '.3113..3300011122112113.', '.323.....33000200002003.', '323.....33.330000002003.', '33........33.333333333..', '3.......................'] },
-      { id: 'pk-dragonet', name: 'Curry Puff Dragonet', rarity: 'rare', where: 'far', size: [25, 40],
+      { id: 'pk-dragonet', name: 'Pastry Dragonet', rarity: 'rare', where: 'far', size: [25, 40],
         desc: 'Hot inside. Burns the roof of your mouth every time.',
         px: ['3.........333333333333......', '33........3223323...........', '323.......333..32333333.....', '3223......3.3332222222233...', '31123.....3322222222222223..', '311113..3322221111211120323.', '3111113322111111211111233113', '3111113311111121111112211113', '311113..3300011111221121003.', '311123....3300000200002003..', '31223....33.3030000000233...', '3233.......333.33333333.....', '33..........................', '3...........................'] },
-      { id: 'pk-eel', name: 'Pasar Malam Eel', rarity: 'night', where: 'near', size: [30, 60],
-        desc: 'Only out when the night market is up. Smells of apom balik.',
+      { id: 'pk-eel', name: 'Midnight Funfair Eel', rarity: 'night', where: 'near', size: [30, 60],
+        desc: 'Only out when the fair is up. Smells of fried batter.',
         px: ['........33333...................', '3...3333..32233333333333333.....', '333....333222222222222222223333.', '31133332111111111111111112131123', '31133311111111111111111112111113', '333...3333000000000000000203333.', '3.........33333333333333333.....', '................................'] }
     ],
-    // TV game: local TV, film and the internet.
+    // TV game: TV, film and the internet.
     tv: [
-      { id: 'tv-dory', name: 'Phua Chu Kang Dory', rarity: 'common', where: 'near', size: [8, 18],
-        desc: 'Yellow boots, curly hair. Tells you to use your brain.',
+      { id: 'tv-dory', name: 'Rerun Dory', rarity: 'common', where: 'near', size: [8, 18],
+        desc: 'Same episode again. You know every line.',
         c: [12, 11, 10, 0], px: ['3..........3333.....', '33.......33222233...', '323.....3222222223..', '3223....3222222223..', '31123..322212112233.', '31113.3211112111213.', '31111311111121112113', '31111311111121112113', '31113.3011112221213.', '31123..300012110203.', '3223....3000200023..', '323....3.30020003...', '33.....33.302033....', '3.......33.333......'] },
-      { id: 'tv-barb', name: 'Bumblebee Man Barb', rarity: 'common', where: 'near', size: [6, 14],
+      { id: 'tv-barb', name: 'Autoplay Barb', rarity: 'common', where: 'near', size: [6, 14],
         desc: 'Turns up in your feed. You watch to the end anyway.',
         c: [9, 8, 7, 0], px: ['3.........33.333....', '333........3322233..', '3223.....3322222223.', '.31133..32221121233.', '..311133112111212113', '..311133112111212113', '.31133..30201221203.', '.323.....3302020203.', '333.....33.3332333..', '3.........3...3.....'] },
-      { id: 'tv-stone', name: 'Liang Po Po Stonefish', rarity: 'common', where: 'far', size: [14, 30],
+      { id: 'tv-stone', name: 'Sofa Stonefish', rarity: 'common', where: 'far', size: [14, 30],
         desc: 'Sits on the bottom and has an opinion about everyone.',
         c: [1, 2, 3, 0], px: ['........333333..3333..', '.......3233..33322223.', '.33....33.33322222223.', '3223...32322222212113.', '3111333222111211121313', '3111111111121111122113', '3111333300011122221113', '3223....3030020002003.', '.33....333.3333002003.', '..........3....33333..'] },
-      { id: 'tv-mullet', name: 'Lulu Mullet', rarity: 'common', where: 'far', size: [16, 34],
+      { id: 'tv-mullet', name: 'Talk Show Mullet', rarity: 'common', where: 'far', size: [16, 34],
         desc: 'Big hair, bigger opinions.',
         c: [6, 5, 4, 0], px: ['3...........33............', '333.........3233333333....', '3223......33222222222233..', '.31133..33222221111220323.', '..311133222222222222233113', '..311133111111111111121113', '.31133..33000011122102003.', '.323......33000020000233..', '333......33.3333333333....', '3..........33.............'] },
-      { id: 'tv-shell', name: 'Ris Low Shellback', rarity: 'common', where: 'any', size: [10, 26],
-        desc: 'Says it is very boomz. Nobody is sure what that means.',
+      { id: 'tv-shell', name: 'Subtitle Shellback', rarity: 'common', where: 'any', size: [10, 26],
+        desc: 'Always a second behind whoever is speaking.',
         c: [12, 10, 3, 0], px: ['..........33333.....', '........332222233...', '.3.....32222222223..', '.33...3222222222223.', '3113.32201101101233.', '31113210110110112113', '31113101101101102113', '3113.30001102201203.', '323...3000020000203.', '.3.....30000000023..', '........330000333...', '..........3333......'] },
-      { id: 'tv-grouper', name: 'Steven Lim Grouper', rarity: 'uncommon', where: 'far', size: [30, 60],
+      { id: 'tv-grouper', name: 'Karaoke Grouper', rarity: 'uncommon', where: 'far', size: [30, 60],
         desc: 'Sings to the camera whether or not it is on.',
         c: [11, 10, 3, 0], px: ['............3333333....3......', '..........332233.32333323.....', '..........3233.332222222233...', '..3.......33.332222222222223..', '.323.......332222222222222223.', '32123.....3222222121111120323.', '311113..332211112111111223313.', '311111332111112111111211211113', '311111331111211111121111211113', '311113..300011111211221121113.', '31123....33000000012112120003.', '.323.......330000000000020003.', '..3.......33.330000000002003..', '..........3333.333000000333...', '............33....333333......', '..............................'] },
-      { id: 'tv-todak', name: 'Mr Kiasu Todak', rarity: 'rare', where: 'far', size: [60, 120],
+      { id: 'tv-todak', name: 'Freebie Swordfish', rarity: 'rare', where: 'far', size: [60, 120],
         desc: 'First in every queue. Takes three of everything free.',
         c: [6, 5, 4, 0], px: ['3..........3333333..............', '33.........33.322233............', '3233........3322222233..........', '.3223.....3322222222223.........', '.311133..322221111110323........', '..311113322222222222331133333333', '..31111331111111111121113.......', '.311123..300011112212003........', '.31233....3300002000203.........', '3223......3.3330000333..........', '333........33..3333.............', '3...............................'] },
-      { id: 'tv-mud', name: 'Ah Boys to Men Mudskipper', rarity: 'night', where: 'near', size: [8, 20],
-        desc: 'Books in at night. Complains the whole way.',
+      { id: 'tv-mud', name: 'Late Show Mudskipper', rarity: 'night', where: 'near', size: [8, 20],
+        desc: 'Comes on after midnight. Complains the whole way.',
         c: [11, 10, 3, 0], px: ['........3.3333333.......', '........33323..32333333.', '.333....33.323322222223.', '31123...323222222220323.', '311113332111121111133113', '311113331112111111221113', '31113...303000022012113.', '.333....33.333300002003.', '..........33...33333333.', '........................'] }
     ],
-    // Desktop: the estate. One bit: white bodies, traced black outlines, dithered fins.
+    // Desktop: the neighbourhood. One bit: white bodies, traced black outlines, dithered fins.
     desk: [
-      { id: 'dk-gar', name: 'Karang Guni Garfish', rarity: 'common', where: 'far', size: [25, 55],
-        desc: 'Calls out at seven on Saturday. Pays for old newspaper by the kilo.',
+      { id: 'dk-gar', name: 'Scrap Paper Garfish', rarity: 'common', where: 'far', size: [25, 55],
+        desc: 'Collects old newspaper by the kilo. Calls out at seven on Saturday.',
         px: ['3..........33...................', '33.....333300333333333..........', '.333.3300000000030030033........', '..333000000000003000000033333333', '.333.3300000000030000033........', '33.....333330033333333..........', '3...........33..................'] },
-      { id: 'dk-pipe', name: 'Durian Seller Pipefish', rarity: 'common', where: 'near', size: [18, 40],
+      { id: 'dk-pipe', name: 'Fruit Stall Pipefish', rarity: 'common', where: 'near', size: [18, 40],
         desc: 'Opens one for you. Now you have to buy it.',
         px: ['3....3333333333333333333333......', '33..3000000000000000000000333....', '333300330003300033000330000033333', '33..300000000000000000000003.....', '3....3333333333333333333333......'] },
-      { id: 'dk-rasbora', name: 'Kopi Uncle Rasbora', rarity: 'common', where: 'near', size: [3, 8],
-        desc: 'Kopi C kosong peng. Gets it right without asking.',
+      { id: 'dk-rasbora', name: 'Regular Rasbora', rarity: 'common', where: 'near', size: [3, 8],
+        desc: 'Same order every morning. Gets it right without asking.',
         px: ['.......33........', '3....3300333.....', '33..30000000333..', '.3330003333000033', '.3330000330000333', '33..3000000003...', '3....33300333....', '........33.......'] },
-      { id: 'dk-blenny', name: 'Getai Blenny', rarity: 'common', where: 'any', size: [6, 14],
-        desc: 'Sings in sequins on a lorry stage every seventh month.',
+      { id: 'dk-blenny', name: 'Sequin Blenny', rarity: 'common', where: 'any', size: [6, 14],
+        desc: 'Sings in sequins on the back of a truck.',
         px: ['........333333......', '.......32222223.....', '3.....3222222223....', '33...30000000000333.', '323.300000000000303.', '3223000333333300003.', '323.3000000000000003', '33...30000000000033.', '3.....3222222233....', '.......32223333.....', '........333.........'] },
       { id: 'dk-gourami', name: 'Bubble Tea Gourami', rarity: 'common', where: 'far', size: [10, 22],
         desc: 'Queued two hours for it. Drank it in three minutes.',
         px: ['...........3333..........', '.........33222233........', '.......33222222223.......', '33....3000000000003......', '323..3000000000000033....', '3223300000000003003003...', '3223000000000000300000333', '3223000000000000300000033', '32233000000000030000033..', '323..3000000000000003....', '33....30000000000033.....', '.......32222222223.......', '........3333333323.......', '................3........', '...............3.........'] },
-      { id: 'dk-sardine', name: 'Mama Shop Sardine', rarity: 'uncommon', where: 'near', size: [8, 18],
+      { id: 'dk-sardine', name: 'Corner Shop Sardine', rarity: 'uncommon', where: 'near', size: [8, 18],
         desc: 'Sold loose, one at a time, next to the phone cards.',
         px: ['...........33.........', '3.......33300333......', '33....33222222223333..', '.33333000000000030303.', '..33000000000000300003', '.33333000000000030003.', '33....33000000000033..', '3.......3333333333....'] },
-      { id: 'dk-arowana', name: 'Taxi Uncle Arowana', rarity: 'rare', where: 'far', size: [45, 90],
+      { id: 'dk-arowana', name: 'Night Cab Arowana', rarity: 'rare', where: 'far', size: [45, 90],
         desc: 'Knows a shortcut. Takes it. Meter keeps running.',
         px: ['..3333...........................', '33222233333333333333333333333....', '3222220000000000000000030330033..', '322220020202020202020200303300333', '3222202020202020202020003000033..', '32222002020202020202020030333..3.', '32222200000000000000003333.....3.', '3322223333333333333333...........', '..3333...........................'] },
-      { id: 'dk-snake', name: 'Supper Stretch Snakehead', rarity: 'night', where: 'far', size: [30, 70],
+      { id: 'dk-snake', name: 'Small Hours Snakehead', rarity: 'night', where: 'far', size: [30, 70],
         desc: 'Out at 2am. Every car on the road is looking for parking.',
         px: ['......333333333333333333........', '.333.32222222222222222223.......', '32223000000000000000000003333...', '32222033000330003330000300303...', '322220300033300030000003000003..', '32222000000000000000000030000033', '322220000000000000000000000003..', '32223000000000000000333333333...', '.333.322222222222233............', '......333333333333..............'] }
     ],
-    // Terminal: the sea and the outlying islands. ASCII, read straight off the screen.
+    // Terminal: roads, rails and the night shift. ASCII, read straight off the screen.
     term: [
-      { id: 'tm-silver', name: 'MRT Breakdown Silverside', rarity: 'common', where: 'near', size: [3, 8],
+      { id: 'tm-silver', name: 'Delayed Train Silverside', rarity: 'common', where: 'near', size: [3, 8],
         desc: 'Stops between stations. Nobody says why.',
         ascii: "><>" },
-      { id: 'tm-sand', name: 'ERP Sandperch', rarity: 'common', where: 'far', size: [8, 18],
+      { id: 'tm-sand', name: 'Toll Gate Sandperch', rarity: 'common', where: 'far', size: [8, 18],
         desc: 'Charges you for passing. Charges more at six.',
         ascii: "><:::>" },
       { id: 'tm-blue', name: 'Double Decker Bluespot', rarity: 'common', where: 'any', size: [6, 15],
         desc: 'Upstairs, front seat, or not at all.',
         ascii: "><(o)>" },
-      { id: 'tm-fly', name: 'Changi Flyingfish', rarity: 'common', where: 'far', size: [15, 30],
+      { id: 'tm-fly', name: 'Red-eye Flyingfish', rarity: 'common', where: 'far', size: [15, 30],
         desc: 'Leaves at 2am, lands at 7. Never brings anything back.',
         ascii: ">~~\u00b0>" },
-      { id: 'tm-bream', name: 'Taxi Stand Bream', rarity: 'common', where: 'near', size: [12, 28],
+      { id: 'tm-bream', name: 'Rainy Queue Bream', rarity: 'common', where: 'near', size: [12, 28],
         desc: 'Fifty people in the queue. One taxi, on call.',
         ascii: "><[==]\u00b0>" },
-      { id: 'tm-grouper', name: 'PIE Jam Grouper', rarity: 'uncommon', where: 'far', size: [40, 80],
+      { id: 'tm-grouper', name: 'Rush Hour Grouper', rarity: 'uncommon', where: 'far', size: [40, 80],
         desc: 'Moves forty metres an hour. Never looks up.',
         ascii: "><(((#)))\u00b0>" },
-      { id: 'tm-ray', name: 'Merlion Ray', rarity: 'rare', where: 'far', size: [60, 140],
-        desc: 'Spits all day. Tourists line up to pretend to drink it.',
+      { id: 'tm-ray', name: 'Fountain Ray', rarity: 'rare', where: 'far', size: [60, 140],
+        desc: 'Spits all day. Visitors line up for a photo.',
         ascii: "<=={\u00b0}==>~" },
       { id: 'tm-lantern', name: 'Last Bus Lanternfish', rarity: 'night', where: 'near', size: [4, 10],
         desc: 'Leaves at 11:45. You see its tail lights as you turn the corner.',
@@ -209,8 +209,7 @@
     '.55.555bb.', '.55.555...', '...4444...', '...44.44..', '...44.44..', '...44.44..', '..000.000.', '..........'];
 
 
-  /* ---- Pet creatures, about 24x24. 1 main, 2 shade, 3 outline, 4 accent. The skeleton is worked out from the
-     same grid. The egg's tiny screen has its own hand-drawn version (lcd), with the eyes left as holes. */
+  /* ---- Pet creatures, about 24x24. 1 main, 2 shade, 3 outline, 4 accent. The egg's tiny screen has its own hand-drawn version (lcd), with the eyes left as holes. */
   var PETS = {
     fish: { pal: ['#000', '#F28C3A', '#D9682A', '#3A1E12', '#F4F1E6'],   // a koi
       px: ['............3333........', '33...........311333.....', '313........3311111133...', '31133.....311111114113..', '311113...31114111113013.', '311111333111111111141113', '311111111111114111111113', '311111111411111111114113', '311111333111111411111113', '311113...34111111111143.', '31133.....311111411113..', '313........3311111133...', '33...........333333.....', '........................'],
@@ -234,14 +233,7 @@
       px: ['.............3............', '.............3............', '............33..3...3.....', '...........323..3...3.....', '...........3223..3.3......', '...........3223..333......', '..........34423.31113.....', '..........344223111343....', '.........34442211111443...', '.........3444421111143333.', '........3244442213133.....', '.......3244444423.3.......', '.......31111111113........', '.......31111111113........', '.......31111111113........', '....3332111111113.........', '..33232241111313..........', '.3233.3442233.3...........', '.33..3444223..3...........', '323.34332233..3...........', '33.343..33.3..3...........', '..343..323................', '..343.323.................', '.333.333..................'],
       lcd: ['.....1.......', '....11....1..', '...111...111.', '..1111..11.11', '..111111111..', '...111111....', '..1.11.1.....', '.1..1..1.....', '1..1.........'] }
   };
-  var BONE = ['#000', '#EDE6D2', '#BFB7A3', '#5A554C'];
   var LCD = ['#B9C4A0', '#2E3A28'];   // the egg's screen: ground, ink
-  // The bones: the outline turns to bone, and every third column inside becomes a rib.
-  function boneRows(rows) {
-    return rows.map(function (r, y) {
-      return r.split('').map(function (ch, x) { return ch === '3' ? '1' : ch === '.' ? '.' : (x % 3 === 0 && y > 1 && y < rows.length - 2 ? '2' : '.'); }).join('');
-    });
-  }
   // The LCD version: half size, a pixel inked where at least two of the four underneath are drawn.
   // At 12 px this is a silhouette, as small screens like this one show them.
   function lcdRows(rows) {
@@ -257,10 +249,9 @@
     }
     return out;
   }
-  // mode: 'live' (its colours), 'bone' (a skeleton), 'lcd' (two-tone, half size). flip: facing left.
+  // mode: 'live' (its colours), 'lcd' (two-tone, half size). flip: facing left.
   function pet(kind, mode, flip) {
     var P = PETS[kind];
-    if (mode === 'bone') return sheet('bone-' + kind, boneRows(P.px), BONE, flip);
     if (mode === 'lcd') return sheet('lcd-' + kind, P.lcd || lcdRows(P.px), [LCD[0], LCD[1]], flip);   // drawn by hand for the tiny screen
     return sheet('pet-' + kind, P.px, P.pal, flip);
   }

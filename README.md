@@ -20,7 +20,7 @@
       Thank you. Come again.
 ```
 
-Every visit starts with a thermal receipt printing out of a slot beside a results strip (8 shipped · 1 track win · 1 runner-up · 1 finalist) that is counted from the receipt itself. Below it, every project gets a real screen, three things I built, its stack and a stamped result. The receipt is then yours to tear off. Hand-written HTML, CSS and JS: no framework, no build step, nothing to install.
+Every visit starts with a thermal receipt printing out of a slot beside a results strip (13 shipped · 1 track win · 1 runner-up · 1 finalist) that is counted from the receipt itself. Below it, every project gets a real screen, three things I built, its stack and a stamped result. The receipt is then yours to tear off. Hand-written HTML, CSS and JS: no framework, no build step, nothing to install.
 
 ---
 
@@ -99,6 +99,11 @@ To make it easier or harder, change `FIT` near the top of `assets/receipt.js`. H
 | `assets/site.css` | All styles for all three pages |
 | `assets/site.js` | Counts the results strip from the receipt, and thunks the stamps in as cards scroll into view |
 | `assets/receipt.js` | The tear-off game |
+| `assets/extras.js` | The corkboard, and loads the arcade and the pet once the page is idle |
+| `assets/eggs.js` | The easter eggs: console receipt, kopi orders, the kopi card, closing time, digicam mode and the rest |
+| `assets/arcade.js`, `assets/arcade-art.js` | The fishing arcade: four machines, 32 fish and their art, the catch slips and the fish log |
+| `assets/pet.js` | The page guide, and the pet that swims across the page behind the content |
+| `assets/deck.js`, `assets/demos.js` | The projects carousel, and the small in-browser demo on each slide |
 | `assets/shots/` | Real screens as WebP, captured from the live demos or taken from each project's repo |
 | `assets/og.png` | The share card, a rendered receipt |
 
@@ -118,7 +123,17 @@ Motion respects `prefers-reduced-motion`: the receipt appears without printing, 
 
 All of it switches off or goes still under `prefers-reduced-motion`.
 
-There are also a few easter eggs (`assets/eggs.js`). The browser console has a hint. The shelf next to the board rewards coming back, and some of what lives there keeps closing-time hours.
+### The fishing arcade
+
+A shelf next to the board holds four small machines, each an original design with its own pond of eight fish and its own way of fighting one: a handheld, a TV game, a 1-bit desktop and an amber terminal, easiest to hardest. Every catch prints a slip on a mini printer, pins to the board and goes in the fish log. Some fish only bite at night. None of the fish are real people or places.
+
+Catching enough of the right fish hatches a pet that swims across the page behind the content. Feed it with fish you've caught: the rarer the fish, the bigger the meal. It struggles as it nears full size and bursts when it gets there. Leave it unfed and it shrinks a little each day, and at nothing it fades. Pets that burst or fade get a slip under **Remembered** on the board, and a new egg waits on the shelf. A guide flies behind the page and will tell you what to do next if you click it.
+
+State lives in your browser only (`dw-fish`, `dw-pet`). Nothing is sent anywhere.
+
+### Easter eggs
+
+A few more live in `assets/eggs.js`. The browser console has a hint, and some of them keep closing-time hours.
 
 ## ➕ Adding a project
 

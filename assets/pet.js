@@ -2,9 +2,8 @@
    Appa, the sky bison, flies behind the page from the first visit. Click him (or the hidden "Ask Appa" button,
    for keyboards) and he says exactly what unlocks the next animal. He never eats or fades.
    The pet: hatched from the egg on the shelf, fed with catches, it swims across the page behind the content.
-   It grows from 1 to 100; past 80 it struggles; at 100 it bursts and leaves a skeleton, and a new egg waits.
-   Skeletons drift too, at most 10; older ones crumble to dust. Left unfed it shrinks a little each day and,
-   at nothing, fades. Pets that crumble or fade get a slip on the board, under Remembered.
+   It grows from 1 to 100; past 80 it struggles; at 100 it bursts and a new egg waits. Left unfed it shrinks a
+   little each day and, at nothing, fades. Pets that burst or fade get a slip on the board, under Remembered.
    Kept in localStorage (dw-pet). Nothing is sent anywhere. */
 (function () {
   var ART = window.drunkwizArt;
@@ -24,15 +23,10 @@
   var BOB_PX = 6;              // how far it bobs up and down
   var EDGE = 12;               // turns this far from the window's sides
   var LANE_EVERY = [6, 14];    // seconds between drifting to a new height on the page
-  var SKEL_MAX = 10;           // skeletons kept: one shared canvas has to stay light on a low-end phone
-  var SKEL_ALPHA = 0.35;       // skeletons are faint
-  var SKEL_SPEED = [8, 16];    // px per second
-  var SKEL_W = 64;             // a skeleton's width on the page
   var GONE_MAX = 12;           // remembered pets kept
   var DAY = 864e5;
   var SHRINK = 3;              // size lost for each full day without a feed, worked out on load
   var WELCOME_MS = 9000;       // the welcome-back note stays this long: it's sad news, give it time
-  var DUST_MS = 1600;          // a crumbling skeleton's dust
   var BURST_MS = 1400;         // the explosion on the page
   var FIRST_RUN = ['dragon', 'merlion'];   // the first two hatch in this order
   var LATER = { dragon: 1, merlion: 1 };    // after that, either, at random. Old kinds stay drawable for pets already hatched.
@@ -47,11 +41,17 @@
   var MACHINE = { pocket: 'Pocket', tv: 'TV game', desk: 'Desktop', term: 'Terminal' };
 
   /* ---------------------------------------------------------------- State */
-  function fresh() { return { v: 1, pet: null, egg: true, hatched: 0, skel: [], gone: [] }; }
+  function fresh() { return { v: 1, pet: null, egg: true, hatched: 0, gone: [] }; }
   var S;
   try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { S = null; }
   if (!S || S.v !== 1) S = fresh();
   if (!S.gone) S.gone = [];
+  // Older saves kept bones drifting on the page. They are remembered on the board now, like any pet that burst.
+  if (S.skel) {
+    S.skel.forEach(function (k) { S.gone.push({ kind: k.kind, name: k.name, born: k.born, lost: k.died, fed: k.fed, how: 'burst' }); });
+    delete S.skel; while (S.gone.length > 12) S.gone.shift();
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
   function nextKind() {
@@ -65,7 +65,7 @@
   function remember(c) { S.gone.push(c); if (S.gone.length > GONE_MAX) S.gone.shift(); setTimeout(board, 0); }   // the board shows it straight away
   var KINDS = { fish: 'koi', cat: 'cat', lion: 'lion', dragon: 'Toa Payoh Dragon', kraken: 'kraken', phoenix: 'phoenix', merlion: 'Merlion' };
 
-  // Neglect: 3 smaller for every full day since the last feed. At nothing it fades: no skeleton, a slip on the
+  // Neglect: 3 smaller for every full day since the last feed. At nothing it fades: a slip on the
   // board dated the day it ran out, a new egg, and a note for when the visitor comes back.
   function neglect(now) {
     var p = S.pet; if (!p) return;
@@ -97,23 +97,17 @@
     save(); wake();
     return out;
   }
-  // At 100 it bursts: the skeleton stays, the 11th skeleton crumbles and is remembered on the board, and a new egg waits.
+  // At 100 it bursts: it is remembered on the board, and a new egg waits.
   function burst() {
     var p = S.pet, now = Date.now();
-    S.skel.push({ kind: p.kind, name: p.name, born: p.born, died: now, fed: p.fed });
-    if (S.skel.length > SKEL_MAX) {
-      var old = S.skel.shift(), k = SK.shift();
-      if (k) dust = { kind: old.kind, x: k.x, y: k.y, dir: k.dir };   // it crumbles where it was drifting
-      remember({ kind: old.kind, name: old.name, born: old.born, lost: now, fed: old.fed, how: 'burst' });
-    }
+    remember({ kind: p.kind, name: p.name, born: p.born, lost: now, fed: p.fed, how: 'burst' });
     pending = { kind: p.kind, size: p.size, x: E.x, y: E.y, dir: E.dir };
     S.pet = null; S.egg = true;
-    syncSkel();
   }
 
   /* ---------------------------------------------------------------- The page canvas, behind everything */
   var cv = null, ctx = null, dpr = 1, vw = window.innerWidth, vh = window.innerHeight, raf = 0, lastT = 0, running = false;   // known before the canvas exists, so the first placing is on screen
-  var E = { x: 40, y: 200, dir: 1, lane: 200, laneAt: 0 }, SK = [], parts = [], pending = null, dust = null;
+  var E = { x: 40, y: 200, dir: 1, lane: 200, laneAt: 0 }, parts = [], pending = null;
   var K = { x: vw * 0.55, y: vh * 0.6, dir: 1, lane: vh * 0.6, laneAt: performance.now() + 8000, t: 0, talk: false };   // Appa: starts in the open, not behind the white headline
   function widthFor(size) { return W_MIN + (W_MAX - W_MIN) * Math.min(size, SIZE_MAX) / SIZE_MAX; }
   function ensure() {
@@ -122,7 +116,7 @@
     cv.className = 'pet-sea'; cv.setAttribute('aria-hidden', 'true');
     document.body.insertBefore(cv, document.body.firstChild);
     ctx = cv.getContext('2d');
-    window.addEventListener('resize', function () { size(); if (reduce) { place(); syncSkel(); draw(performance.now()); } });
+    window.addEventListener('resize', function () { size(); if (reduce) { place(); draw(performance.now()); } });
     document.addEventListener('visibilitychange', function () { if (!document.hidden) wake(); });
     size();
   }
@@ -142,13 +136,8 @@
     var w = guideW(), h = w * ART.APPA.px[0].length / ART.APPA.px[0][0].length;
     return { x: K.x, y: K.y + (reduce ? 0 : Math.sin(K.t * 1.2) * BOB_PX), w: w, h: h };
   }
-  function syncSkel() {
-    while (SK.length < S.skel.length) SK.push({ x: between(0, vw), y: between(vh * 0.15, vh * 0.85), dir: Math.random() < 0.5 ? -1 : 1, v: between(SKEL_SPEED[0], SKEL_SPEED[1]), ph: Math.random() * 6 });
-    while (SK.length > S.skel.length) SK.shift();
-    if (reduce) SK.forEach(function (k, i) { k.x = 24 + i * (SKEL_W + 12); k.y = vh - 70; k.dir = 1; });
-  }
   function wake() {   // Appa is always there, so the canvas always runs (paused while the tab is hidden)
-    ensure(); syncSkel();
+    ensure();
     if (reduce) { draw(performance.now()); return; }
     if (running) return;
     running = true; lastT = performance.now();
@@ -183,19 +172,11 @@
       if (now > K.laneAt) { K.lane = between(vh * 0.12, vh * 0.8 - gw / 2); K.laneAt = now + between(LANE_EVERY[0], LANE_EVERY[1]) * 1000; }
       K.y += (K.lane - K.y) * Math.min(1, 0.25 * dt);
     }
-    SK.forEach(function (k) { k.x += k.dir * k.v * dt; if (k.x < -SKEL_W) k.x = vw; if (k.x > vw) k.x = -SKEL_W; });
     parts = parts.filter(function (q) { q.x += q.vx * dt; q.y += q.vy * dt; q.vy += 260 * dt; q.life -= dt; return q.life > 0; });
   }
   function draw(now) {
     ctx.clearRect(0, 0, vw, vh);
     var t = now / 1000;
-    ctx.globalAlpha = SKEL_ALPHA;
-    SK.forEach(function (k, i) {
-      var s = S.skel[i]; if (!s) return;
-      var img = ART.pet(s.kind, 'bone', k.dir < 0), sc = SKEL_W / img.width;
-      ctx.drawImage(img, Math.round(k.x), Math.round(k.y + (reduce ? 0 : Math.sin(t * 0.7 + k.ph) * 4)), Math.round(img.width * sc), Math.round(img.height * sc));
-    });
-    ctx.globalAlpha = 1;
     // Appa first, so a pet swims in front of him
     var g = guideRect(), flap = reduce ? 0 : Math.floor(now / FLAP_MS) % 2;
     ctx.drawImage(ART.appa(flap, K.dir < 0), Math.round(g.x), Math.round(g.y), Math.round(g.w), Math.round(g.h));
@@ -223,17 +204,7 @@
     ctx.globalAlpha = 1;
   }
   // The burst on the page plays once the machine is closed, where the pet was swimming.
-  function crumble() {
-    if (!dust) return;
-    var d = dust; dust = null;
-    if (reduce) return;
-    var img = ART.pet(d.kind, 'bone', d.dir < 0), sc = SKEL_W / img.width, P = ART.PETS[d.kind];
-    P.px.forEach(function (row, y) {
-      for (var x = 0; x < row.length; x += 2) if (row[x] === '3') parts.push({ x: d.x + x * sc, y: d.y + y * sc, vx: between(-15, 15), vy: between(-10, 20), c: '#BFB7A3', s: 2, life: DUST_MS / 1000 * between(0.5, 1) });
-    });
-  }
   function explode() {
-    crumble();
     if (!pending) { wake(); return; }
     var b = pending; pending = null;
     if (reduce) { wake(); return; }
@@ -348,7 +319,7 @@
   if (ask) { ask.hidden = false; ask.addEventListener('click', function (e) { e.preventDefault(); say(); }); }
 
   neglect(Date.now());
-  place(true); syncSkel(); wake();
+  place(true); wake();
   board();
   welcome();
 
@@ -360,6 +331,6 @@
     WARN_AT: WARN_AT, SIZE_MAX: SIZE_MAX, FEED: FEED,
     clue: clue,
     say: say,
-    where: function () { return { x: E.x, y: E.y, dir: E.dir, w: S.pet ? widthFor(S.pet.size) : 0, skel: SK.length, parts: parts.length, guide: guideRect(), talk: K.talk }; }   // for tests
+    where: function () { return { x: E.x, y: E.y, dir: E.dir, w: S.pet ? widthFor(S.pet.size) : 0, parts: parts.length, guide: guideRect(), talk: K.talk }; }   // for tests
   };
 })();

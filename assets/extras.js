@@ -133,7 +133,7 @@
     renderCatches();
   });
 
-  /* ---- Remembered: a strip of the board for pets that burst and crumbled, or faded. pet.js keeps the list
+  /* ---- Remembered: a strip of the board for pets that burst or faded. pet.js keeps the list
      (dw-pet); this prints a slip for each, newest first, older ones fainter. Hidden until there is one. ---- */
   var rem = document.querySelector('.remembered'), remList = [];
   var MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
